@@ -1,6 +1,6 @@
 # Optimal allocation in the ball-removal game
 
-Correa, Kiwi, Livanos, E. Solan and R. Solan proved the balanced-allocation theorem in 2026. Their proof uses a coupling. The argument below establishes strict improvement for a transfer from a largest box to a smallest box using the densities of the emptying times. This write-up is a mathematical argument; the accompanying Lean work verifies individual lemmas. [Published theorem](https://arxiv.org/abs/2602.12523)
+Correa, Kiwi, Livanos, E. Solan and R. Solan proved the balanced-allocation theorem in 2026. Their proof uses a coupling. Zhou, Wang and Zhang independently proved the uniform result using independent exponential clocks and Erlang emptying times, a method also used below. The argument below establishes strict improvement for a transfer from a largest box to a smallest box using the densities of the emptying times. This write-up is a mathematical argument; the accompanying Lean work verifies individual lemmas. [Correa et al.](https://arxiv.org/abs/2602.12523) · [Zhou, Wang and Zhang](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6039274)
 
 For any integers \(N\ge M\ge2\), distributing \(N\) balls as evenly as possible among \(M\) boxes maximizes the expected number removed before a single box remains occupied. These are precisely the maximizing allocations. The proof uses transfers from a largest box to a smallest. Transfers between other pairs can increase the expected residue.
 
