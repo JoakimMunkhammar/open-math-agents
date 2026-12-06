@@ -79,14 +79,14 @@ H_N(x-1)\ \le\ q\ \le\ H_N(x).
 \]
 This includes both adjoining integer allocations when the probability equals the quantile level.
 
-To prove the rule, on a single sequence of independent Bernoulli draws let \(X_t\) count first-bin selections in \(t\) draws. The number \(T(x)\) of balls removed is the time to exhaust either initial load. For \(0\le t\le N-1\),
-\[
-\{T(x)>t\}=\{x-N+t+1\le X_t\le x-1\}.
-\]
-Shifting \(x\) up one gives a gain of \(\Pr(X_t=x)\) and a loss of \(\Pr(t-X_t=N-x-1)\) in this survival probability. (At \(t=N-1\) these two terms agree.) Summing over \(t<N\), the first sum is \(\Pr(X_N>x)/p\), since a path with \(X_N>x\) makes exactly one transition from \(x\) to \(x+1\) and the probability of making it at time \(t+1\) is \(p\Pr(X_t=x)\). Counting failures in the same way, the second sum is \(\Pr(X_N\le x)/q\). Therefore
-\[
-\mathbb E T(x+1)-\mathbb E T(x)=\frac{q-H_N(x)}{pq}.
-\]
-The sign change gives exactly the stated maximizers, including the endpoints by taking \(H_N(-1)=0,\ H_N(N)=1\).
+Continue the Bernoulli draws all the way to (N), so the total number of first-bin outcomes is (B_N). When one bin empties there are (R) balls left and exactly (R) draws still to come. If the first bin empties, exactly (x) first-bin draws have occurred, so (B_N-x) equals the number of first-bin successes in those last (R) draws. Its conditional mean is (pR). If the second bin empties, exactly (x-R) first-bin draws have occurred, and (x-B_N) counts the second-bin outcomes in the last (R) draws, with conditional mean (qR). These identities also hold when an initially empty bin ends the game immediately. Thus the exact expected residue is the asymmetric absolute loss
+[
+L_N(x,N-x)=rac{mathbb E(B_N-x)_+}{p}+rac{mathbb E(x-B_N)_+}{q}.
+]
+Replacing (x) by (x+1) changes this mean by
+[
+-rac{1-H_N(x)}p+rac{H_N(x)}q=rac{H_N(x)-q}{pq}.
+]
+Its sign change gives precisely the stated minimizers, including the endpoints by taking (H_N(-1)=0, H_N(N)=1).
 
 For any optimal \(x\), put \(s_N=\sqrt{Npq}\) and \(u=(x-Np)/s_N\). The Berry–Esseen bound for a sum of fixed-parameter Bernoulli variables gives \(\sup_j|H_N(j)-\Phi((j-Np)/s_N)|=O_p(N^{-1/2})\). The two quantile inequalities imply \(\Phi(u)\ge q-O_p(N^{-1/2})\) and \(\Phi(u-1/s_N)\le q+O_p(N^{-1/2})\). The normal density is bounded, so \(\Phi(u)=q+O_p(N^{-1/2})\). Its inverse is Lipschitz on a neighborhood of the fixed \(q\in(0,1)\). Hence \(u=\Phi^{-1}(q)+O_p(N^{-1/2})\), proving the bounded rounding-scale remainder. Throughout, the subscript \(p\) on a big-O constant denotes dependence on the fixed probability.
